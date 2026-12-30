@@ -1,0 +1,30 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "opencode-usage"
+version = "0.1.0"
+description = "Usage and cost reports for OpenCode, straight from its local SQLite database (read-only)."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "xiaobo2010" }]
+keywords = ["opencode", "usage", "tokens", "cost", "cli", "sqlite"]
+classifiers = [
+  "Environment :: Console",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Topic :: Utilities",
+]
+dependencies = []
+
+[project.scripts]
+opencode-usage = "opencode_usage.cli:main"
+
+[project.urls]
+Repository = "https://github.com/xiaobo2010/opencode-usage"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/opencode_usage"]
